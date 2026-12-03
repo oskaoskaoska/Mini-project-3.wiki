@@ -15,3 +15,5 @@ We store our data in CSV files on the backend that we then parse server side to 
 |weekday|Int|The weekday the class is on used as an integer for simplicity starting with 0 as Monday|
 |start_time|Int|The time of which the class starts on the given day as an integer such as "1600" representing 4pm|
 |duration|Int|The duration of the class in minutes|
+## Auth
+When the user submits the login form and the username and password are a match the server will return a cookie called "username" which just stores the users username and can be used to maintain state and allow the server to provide the correct data even if a page is reloaded. On any further requests the cookie is attached to the request to the server which allows the server to provide the correct data for the user that is requesting it.If somebody attempts to access the "/timetable" route and they are not logged in they are redirected to the login page.
